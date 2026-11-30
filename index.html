@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hue &amp; Hair Salon — Colour Salon in Hyderabad</title>
+<meta name="description" content="Hue & Hair is a colour-led hair salon in Jubilee Hills, Hyderabad. When the colour bar lights up, Hyderabad shines. Free colour consultation, Tuesday to Sunday, 10am to 8pm.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a3d'/%3E%3Cstop offset='.52' stop-color='%23ff1f6d'/%3E%3Cstop offset='1' stop-color='%236d2c8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0710'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' text-anchor='middle' fill='url(%23g)'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ FONTS (vendored, no CDN) ============ */
+@font-face{font-family:'Archivo Black';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ArchivoBlack-400.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/Montserrat-var.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:300 900;font-display:swap;src:url(fonts/Montserrat-var-italic.woff2) format('woff2')}
+/* ============ TOKENS — from Colors La Garriga variables.css ============ */
+:root{
+  --bg:#0a0710; --bg2:#120d18; --surface:#1a1322; --line:rgba(255,255,255,.1);
+  --text:#f5f4ef; --muted:#bbb;
+  --green:#5dff4f; --amber:#ffc53a; --magenta:#ff3ccf; --violet:#8b5bff; --cyan:#2de2ff;
+  --led:#ff1f6d;
+  --g1:#ff7a3d; --g2:#ff1f6d; --g3:#6d2c8a;
+  --grad:linear-gradient(125deg,var(--g1) 0%,var(--g2) 52%,var(--g3) 100%);
+  --font-display:'Archivo Black','Arial Black',sans-serif;
+  --font-body:'Montserrat',system-ui,sans-serif;
+  --gutter:clamp(16px,4vw,56px); --max:1320px; --radius:18px;
+  --section-y:clamp(88px,12vw,180px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+html,body{overflow-x:clip;background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--g2);color:#fff}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--g2);font-weight:700}
+.h-display{font-family:var(--font-display);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+.h2{font-family:var(--font-display);font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:-.01em;font-size:clamp(34px,5vw,64px)}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 40px -8px var(--g2)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--g2);box-shadow:none}
+section{position:relative;padding-block:var(--section-y)}
+[data-reveal]{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+[data-reveal].in{opacity:1;transform:none;filter:none}
+html.no-motion [data-reveal]{opacity:1;transform:none;filter:none}
+/* ============ INTRO — "The Lights Switch On" ============ */
+#intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .7s ease,visibility .7s;animation:introKill .8s ease 2.6s forwards}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes introKill{to{opacity:0;visibility:hidden}}
+#intro .intro-bars{display:flex;gap:8px;height:64px;align-items:flex-end}
+#intro .intro-bars i{width:10px;height:8px;border-radius:99px;background:var(--g1);animation:barUp .5s cubic-bezier(.2,.7,.2,1) forwards}
+#intro .intro-bars i:nth-child(2){background:var(--g2);animation-delay:.12s}
+#intro .intro-bars i:nth-child(3){background:var(--g3);animation-delay:.24s}
+#intro .intro-bars i:nth-child(4){background:var(--cyan);animation-delay:.36s}
+#intro .intro-bars i:nth-child(5){background:var(--amber);animation-delay:.48s}
+@keyframes barUp{to{height:64px;box-shadow:0 0 24px 4px currentColor}}
+#intro .intro-word{font-family:var(--font-display);font-size:clamp(38px,8vw,84px);text-transform:uppercase;line-height:.95;text-align:center;letter-spacing:-.01em}
+#intro .intro-word span{display:inline-block;opacity:.12;animation:lit .5s steps(2) forwards}
+#intro .intro-word span:nth-child(1){animation-delay:.15s}#intro .intro-word span:nth-child(2){animation-delay:.3s}
+#intro .intro-word span:nth-child(3){animation-delay:.45s}#intro .intro-word span:nth-child(4){animation-delay:.6s}
+@keyframes lit{0%{opacity:.12}40%{opacity:1;text-shadow:0 0 32px var(--g2)}70%{opacity:.25}100%{opacity:1;text-shadow:0 0 32px var(--g2)}}
+#intro p{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+#intro .intro-skip{position:absolute;bottom:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px}
+/* ============ HEADER ============ */
+header.site{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.site.scrolled{background:rgba(10,7,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.header-in{max-width:var(--max);margin-inline:auto;padding:14px var(--gutter);display:flex;align-items:center;gap:20px}
+.logo{font-family:var(--font-display);font-size:20px;text-transform:uppercase;line-height:1;letter-spacing:.01em;white-space:nowrap}
+.logo em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-family:var(--font-body);font-size:9px;font-weight:700;letter-spacing:.34em;color:var(--muted);margin-top:4px}
+nav.main{margin-left:auto;display:flex;gap:clamp(14px,2.4vw,34px)}
+nav.main a{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .25s;padding:6px 0;position:relative}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--grad);transition:width .3s}
+nav.main a:hover,nav.main a.active{color:var(--text)}
+nav.main a:hover::after,nav.main a.active::after{width:100%}
+.slot-chip{display:flex;flex-direction:column;line-height:1.25;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.slot-chip b{font-size:12px;font-weight:700}
+.slot-chip span{font-size:11px;color:var(--muted)}
+.slot-chip b i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.4}}
+header .btn{padding:11px 20px;font-size:13px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin-left:auto}
+.burger i{display:block;width:20px;height:2px;background:var(--text);transition:transform .3s,opacity .3s}
+/* mobile menu */
+#menu{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:var(--gutter);gap:6px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+#menu::before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:var(--grad);opacity:.9;filter:blur(2px)}
+#menu.open{opacity:1;visibility:visible}
+#menu a{font-family:var(--font-display);text-transform:uppercase;font-size:clamp(40px,10vw,64px);line-height:1.08;color:var(--text)}
+#menu a:hover{color:var(--g2)}
+#menu .menu-foot{margin-top:28px;color:var(--muted);font-size:14px}
+#menu .menu-close{position:absolute;top:18px;right:var(--gutter);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--text);z-index:2}
+/* ============ HERO ============ */
+#home{min-height:100svh;padding:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-photo{position:absolute;inset:0;background:url(images/hero.jpg) center 38%/cover no-repeat;opacity:.34}
+#led{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,16,.55) 0%,rgba(10,7,16,0) 26%,rgba(10,7,16,0) 55%,var(--bg) 100%),radial-gradient(90% 60% at 50% 108%,rgba(10,7,16,.9),transparent 70%);pointer-events:none}
+.hero-in{position:relative;z-index:2;width:100%;max-width:var(--max);margin-inline:auto;padding:clamp(120px,16vh,170px) var(--gutter) clamp(40px,6vh,72px)}
+.hero-eyebrow{display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:"";width:44px;height:2px;background:var(--grad)}
+h1.hero-title{font-size:clamp(40px,6.6vw,116px);margin-top:18px;max-width:11em}
+h1.hero-title .w{display:block;overflow:hidden}
+h1.hero-title .ltr{display:inline-block;opacity:0;transform:translateY(110%) rotate(4deg)}
+h1.hero-title .ltr.lit{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .5s}
+h1.hero-title .ltr.glow{text-shadow:0 0 34px var(--g2),0 0 90px var(--g1)}
+.hero-title .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lede{margin-top:20px;font-size:clamp(18px,1.6vw,22px);font-weight:500;max-width:22em}
+.hero-lede em{font-style:normal;color:var(--g2)}
+.hero-trio{margin-top:clamp(28px,4vh,48px);display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.hero-trio div{background:rgba(10,7,16,.72);backdrop-filter:blur(10px);padding:20px 22px}
+.hero-trio h3{font-size:15px;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+.hero-trio p{font-size:14px;color:var(--muted);line-height:1.5}
+.hero-trio p b{color:var(--text);font-weight:600}
+.scroll-cue{margin-top:26px;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue i{display:block;width:1px;height:34px;background:var(--grad);animation:cue 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* ============ DOORS ============ */
+#doors{padding:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.doors-stage{position:absolute;inset:0;overflow:hidden}
+.doors-stage img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.doors-panel{position:absolute;top:0;bottom:0;width:50.5%;background:var(--bg2);z-index:2;display:flex;align-items:center}
+.doors-panel.left{left:0;justify-content:flex-end;border-right:1px solid var(--line)}
+.doors-panel.right{right:0;justify-content:flex-start;border-left:1px solid var(--line)}
+.doors-panel::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--grad);box-shadow:0 0 34px 6px var(--g2)}
+.doors-panel.left::after{right:-3px}
+.doors-panel.right::after{left:-3px}
+.doors-panel span{font-family:var(--font-display);text-transform:uppercase;font-size:clamp(15px,2vw,24px);padding:0 26px;color:var(--muted);letter-spacing:.04em}
+.doors-caption{position:relative;z-index:3;text-align:center;pointer-events:none}
+.doors-caption .h2{font-size:clamp(38px,7vw,96px);text-shadow:0 4px 60px rgba(0,0,0,.7)}
+.doors-caption p{margin-top:10px;color:var(--text);font-weight:600;letter-spacing:.06em}
+/* ============ COLOUR / NUMBERS ============ */
+#colour .colour-head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.nlines{border-top:1px solid var(--line);overflow:hidden}
+.nline{display:flex;align-items:baseline;gap:clamp(16px,3vw,44px);padding:clamp(18px,3vw,34px) 0;border-bottom:1px solid var(--line);white-space:nowrap;will-change:transform}
+.nline .num{font-family:var(--font-display);font-size:clamp(110px,22vw,300px);line-height:.8;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nline .num.hollow{background:none;color:transparent;-webkit-text-stroke:2px var(--text)}
+.nline .cap{font-size:clamp(16px,1.6vw,21px);font-weight:600;white-space:normal;max-width:16em;line-height:1.4}
+.nline .cap small{display:block;color:var(--muted);font-weight:400;font-size:14px;margin-top:6px}
+.rituals{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.rituals article{background:var(--bg2);padding:24px;min-height:190px;display:flex;flex-direction:column;gap:10px}
+.rituals article i{font-style:normal;font-family:var(--font-display);font-size:13px;color:var(--g2)}
+.rituals h3{font-size:18px;font-weight:700}
+.rituals p{font-size:14px;color:var(--muted)}
+/* ============ GALLERY ============ */
+#gallery{padding:0;overflow:hidden}
+.gal-pin{height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.gal-head{max-width:var(--max);margin-inline:auto;padding:0 var(--gutter);width:100%;display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.gal-track{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--gutter);will-change:transform;width:max-content}
+.gal-card{position:relative;width:clamp(260px,34vw,460px);flex:none;border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.gal-card img{width:100%;height:clamp(340px,62vh,560px);object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gal-card:hover img{transform:scale(1.05)}
+.gal-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(0deg,rgba(10,7,16,.92),transparent)}
+.gal-card figcaption b{display:block;font-family:var(--font-display);text-transform:uppercase;font-size:19px;letter-spacing:.02em}
+.gal-card figcaption span{font-size:13px;color:var(--muted)}
+.gal-card .tag{position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:rgba(10,7,16,.65);backdrop-filter:blur(6px);border:1px solid var(--line);padding:7px 12px;border-radius:99px}
+.gal-progress{max-width:var(--max);margin:22px auto 0;padding:0 var(--gutter);width:100%}
+.gal-progress .bar{height:2px;background:var(--line);border-radius:99px;overflow:hidden}
+.gal-progress .bar i{display:block;height:100%;width:12%;background:var(--grad)}
+.gal-progress p{margin-top:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+/* ============ CELEBRATE ============ */
+#celebrate .cel-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.cel-media{position:relative;border-radius:var(--radius);overflow:hidden}
+.cel-media img{width:100%;height:clamp(380px,60vh,600px);object-fit:cover}
+#fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cel-media .burst{position:absolute;top:16px;right:16px;z-index:2}
+.cel-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3.4vw,44px);position:relative;overflow:hidden}
+.cel-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad)}
+.cel-card h3{font-size:clamp(26px,2.3vw,32px);font-weight:800;margin:12px 0 10px;line-height:1.15}
+.cel-card p{color:var(--muted);font-size:16px}
+.cel-list{list-style:none;margin:20px 0 26px;display:grid;gap:10px}
+.cel-list li{display:flex;gap:12px;font-size:15px}
+.cel-list li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--grad);margin-top:8px}
+form.book{margin-top:26px;display:grid;gap:12px}
+form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.book label{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:grid;gap:6px}
+form.book input,form.book select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:15px;outline:none}
+form.book input:focus,form.book select:focus{border-color:var(--g2)}
+.book-ok{display:none;margin-top:14px;padding:14px 16px;border:1px solid var(--green);border-radius:12px;color:var(--green);font-weight:600;font-size:15px}
+.book-ok.show{display:block}
+/* ============ VISIT / MAP ============ */
+#visit{padding:0}
+.loc-track{height:290svh;position:relative}
+.loc-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.loc-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--bg) 0%,transparent 16%),linear-gradient(0deg,var(--bg) 0%,transparent 24%),linear-gradient(90deg,rgba(10,7,16,.92) 0%,rgba(10,7,16,.55) 34%,transparent 56%)}
+.loc-ui{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:48px;max-width:var(--max);margin-inline:auto;padding:clamp(72px,11vh,120px) var(--gutter);pointer-events:none}
+.loc-copy{max-width:min(620px,54%);pointer-events:auto}
+.loc-copy h2{margin:14px 0 12px}
+.loc-copy .addr{font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.3}
+.loc-copy .addr span{display:block;color:var(--muted);font-weight:400;font-size:16px}
+.loc-actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}
+.hours-board{pointer-events:auto;background:rgba(18,13,24,.82);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;min-width:min(340px,86vw)}
+.hours-board h3{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.hours-board dl{display:grid;gap:9px}
+.hours-board dl div{display:flex;justify-content:space-between;gap:20px;font-size:15px;border-bottom:1px dashed rgba(255,255,255,.08);padding-bottom:9px}
+.hours-board dl div:last-child{border-bottom:0;padding-bottom:0}
+.hours-board dl div.today b{color:var(--g2)}
+.hours-board dl div.closed span{color:var(--muted)}
+.map-tag{position:absolute;z-index:2;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.map-tag.on{opacity:1;transform:none}
+.map-tag .dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--tc,#ff7a3d),0 0 18px 4px var(--tc,#ff7a3d)}
+.map-tag b{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:0 0 3px 16px;text-shadow:0 0 12px rgba(10,7,16,.95)}
+.map-tag span{display:block;font-size:13px;color:rgba(244,241,246,.72);margin-left:16px;text-shadow:0 0 12px rgba(10,7,16,.95)}
+/* ============ FOOTER ============ */
+footer.site{position:relative;overflow:hidden;padding:clamp(70px,9vw,130px) 0 150px;border-top:1px solid var(--line)}
+#smoke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+.foot-in{position:relative;z-index:2}
+.foot-word{font-family:var(--font-display);text-transform:uppercase;line-height:.9;font-size:clamp(52px,12vw,170px);letter-spacing:-.01em}
+.foot-word span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot-grid{margin-top:clamp(30px,4vw,54px);display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.foot-grid h4{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.foot-grid a,.foot-grid p{display:block;font-size:15px;line-height:1.7;color:var(--text)}
+.foot-grid a:hover{color:var(--g2)}
+.foot-bottom{margin-top:clamp(36px,5vw,64px);padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.foot-bottom nav{display:flex;gap:22px}
+.foot-bottom a:hover{color:var(--text)}
+/* ============ DOCK — Pick Your Colour ============ */
+#dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:12px;background:rgba(18,13,24,.86);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 18px;box-shadow:0 18px 50px -12px rgba(0,0,0,.7);max-width:calc(100vw - 24px)}
+#dock .dock-label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+#dock .dock-label small{display:block;font-size:10px;color:var(--muted);letter-spacing:.1em;font-weight:500}
+.swatches{display:flex;gap:8px}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid transparent;outline:2px solid transparent;outline-offset:2px;transition:transform .25s,outline-color .25s;flex:none}
+.swatch:hover{transform:scale(1.18)}
+.swatch.active{outline-color:#fff;transform:scale(1.12)}
+/* side dots */
+#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:110;display:flex;flex-direction:column;gap:12px}
+#dots a{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.28);border:1px solid transparent;transition:.3s;position:relative}
+#dots a.active{background:var(--g2);box-shadow:0 0 12px var(--g2);transform:scale(1.25)}
+#dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text);background:rgba(10,7,16,.85);border:1px solid var(--line);padding:5px 10px;border-radius:99px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+#dots a:hover span{opacity:1}
+/* ============ RESPONSIVE ============ */
+@media (max-width:1023px){
+  nav.main,.slot-chip,header .btn{display:none}
+  .burger{display:flex}
+  #colour .colour-head{grid-template-columns:1fr}
+  #celebrate .cel-grid{grid-template-columns:1fr}
+  .loc-ui{flex-direction:column;justify-content:center;align-items:flex-start;gap:22px}
+  .loc-copy{max-width:100%}
+  .hours-board{width:100%}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  #dots{display:none}
+}
+@media (max-width:640px){
+  .hero-trio{grid-template-columns:1fr}
+  .rituals{grid-template-columns:1fr 1fr}
+  .rituals article{min-height:0}
+  form.book .row{grid-template-columns:1fr}
+  .nline .num{font-size:clamp(84px,24vw,160px)}
+  #dock{bottom:12px;padding:7px 8px 7px 14px;gap:8px}
+  #dock .dock-label small{display:none}
+  .swatch{width:26px;height:26px}
+  .gal-card{width:min(78vw,340px)}
+  .gal-card img{height:min(52vh,420px)}
+  footer.site{padding-bottom:170px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+<noscript><style>#intro{display:none!important}[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+</head>
+<body>
+
+<!-- INTRO : "The Lights Switch On" (first visit only; CSS kill-switch at 2.6s + JS failsafe) -->
+<div id="intro" role="status" aria-label="Hue and Hair — the lights switch on">
+  <div class="intro-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="intro-word" aria-hidden="true"><span>Hue</span> <span>&amp;</span><br><span>Hair</span></div>
+  <p>The lights switch on</p>
+  <button class="intro-skip" type="button" id="introSkip">Skip intro</button>
+</div>
+
+<!-- HEADER -->
+<header class="site" id="siteHeader">
+  <div class="header-in">
+    <a class="logo" href="#home">Hue <em>&amp;</em> Hair<small>Hyderabad · Colour Salon</small></a>
+    <nav class="main" aria-label="Main">
+      <a href="#colour">Colour</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#celebrate">Celebrate</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="slot-chip" id="slotChip" title="Next open slot"><b><i></i><span id="slotDay">Today</span> · 10:00</b><span id="slotNote">Next open slot</span></div>
+    <a class="btn" href="#celebrate">Book a visit</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<!-- MOBILE MENU : fullscreen, under the colour bar -->
+<div id="menu" aria-hidden="true">
+  <button class="menu-close" id="menuClose" type="button">Close ✕</button>
+  <a href="#colour">Colour</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#celebrate">Celebrate</a>
+  <a href="#visit">Visit</a>
+  <p class="menu-foot">Hue &amp; Hair · Jubilee Hills, Hyderabad<br>Tuesday – Sunday · 10:00 – 20:00 · Mondays closed</p>
+</div>
+
+<main>
+<!-- HERO : WebGL-style LED colour ceiling (2D canvas, own code) -->
+<section id="home" aria-labelledby="heroTitle">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <canvas id="led" aria-hidden="true"></canvas>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="hero-eyebrow eyebrow">The colour salon of Hyderabad</p>
+    <h1 class="hero-title h-display" id="heroTitle" data-neon>Welcome to Hue &amp; Hair</h1>
+    <p class="hero-lede">When the colour bar lights up, <em>Hyderabad shines.</em></p>
+    <div class="hero-trio" data-reveal>
+      <div><h3>Tuesday – Sunday</h3><p>And most festival eves. The days we open are always on the board — <b>walk-ins welcome</b>.</p></div>
+      <div><h3>10:00 – 20:00</h3><p><b>Free colour consultation</b> with every first visit. Your shade is quoted after we see your hair — never before.</p></div>
+      <div><h3>Colour, cut &amp; care</h3><p>Sit at the bar, talk shade over filter coffee, and leave with <b>hair that catches the light</b>.</p></div>
+    </div>
+    <p class="scroll-cue"><i></i>Scroll — the doors open</p>
+  </div>
+</section>
+
+<!-- DOORS : scroll-pinned, doors open from the LED bar -->
+<section id="doors" aria-label="Step inside the salon">
+  <div class="doors-stage">
+    <img id="doorsImg" src="images/doors.jpg" alt="Open glass doors into the Hue and Hair salon, colour bar glowing above" loading="lazy">
+    <div class="doors-panel left"><span>Hue</span></div>
+    <div class="doors-panel right"><span>&amp; Hair</span></div>
+  </div>
+  <div class="doors-caption">
+    <p class="eyebrow" data-reveal>Step inside</p>
+    <h2 class="h2">The doors<br>open.</h2>
+    <p data-reveal>One colour bar. Forty-eight shades. Zero ordinary days.</p>
+  </div>
+</section>
+
+<!-- COLOUR : typographic composition + giant scrolling numbers -->
+<section id="colour" aria-labelledby="colourTitle">
+  <div class="wrap">
+    <div class="colour-head">
+      <div>
+        <p class="eyebrow" data-reveal><b>01</b> — The Colour</p>
+        <h2 class="h2" id="colourTitle" data-reveal>Pick a shade.<br>Wear the light.</h2>
+      </div>
+      <p class="lede" data-reveal>Colour is not a service here — it is the whole salon. Every chair faces the colour bar, every consultation starts with light, and every shade is mixed fresh for your hair alone.</p>
+    </div>
+    <div class="nlines" aria-hidden="false">
+      <div class="nline" data-nline><span class="num">48</span><span class="cap">Signature shades<small>Mixed fresh at the bar — copper, violet, honey, rose and everything between.</small></span></div>
+      <div class="nline" data-nline><span class="num hollow">08</span><span class="cap">Colour rituals<small>From a gloss refresh to a full transformation — each with its own ritual, time and aftercare.</small></span></div>
+      <div class="nline" data-nline><span class="num">01</span><span class="cap">Colour bar<small>One long bar of light down the middle of the salon. Sit, choose, watch it change.</small></span></div>
+    </div>
+    <div class="rituals">
+      <article data-reveal><i>01</i><h3>Consult &amp; strand test</h3><p>We look, we listen, we test a strand. Free, always — before any colour touches your hair.</p></article>
+      <article data-reveal><i>02</i><h3>Balayage &amp; melt</h3><p>Hand-painted light that grows out gracefully. Copper, honey, caramel — sun, bottled.</p></article>
+      <article data-reveal><i>03</i><h3>Vivid &amp; pastel</h3><p>Violet dusk, rose haze, tropical teal. Bold colour, kept healthy with bond care.</p></article>
+      <article data-reveal><i>04</i><h3>Gloss &amp; care</h3><p>Shine, tone and repair. The quiet ritual that keeps bold colour looking new.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY : scroll-driven horizontal gallery -->
+<section id="gallery" aria-labelledby="galleryTitle">
+  <div class="gal-pin" id="galPin">
+    <div class="gal-head">
+      <div>
+        <p class="eyebrow"><b>02</b> — The Floor</p>
+        <h2 class="h2" id="galleryTitle">Fresh from<br>the bar.</h2>
+      </div>
+      <p class="lede" style="max-width:24em">Real work from our chairs — scroll and the floor slides past you.</p>
+    </div>
+    <div class="gal-track" id="galTrack">
+      <figure class="gal-card"><img loading="eager" decoding="async" src="images/colour-copper.jpg" alt="Copper balayage — long wavy hair fading from brown roots to glowing copper ends"><span class="tag">Copper Melt</span><figcaption><b>Copper Melt</b><span>Balayage · warm light</span></figcaption></figure>
+      <figure class="gal-card"><img loading="eager" decoding="async" src="images/colour-violet.jpg" alt="Violet and magenta balayage — long straight hair blending violet roots into magenta ends"><span class="tag">Violet Dusk</span><figcaption><b>Violet Dusk</b><span>Vivid colour · bond care</span></figcaption></figure>
+      <figure class="gal-card"><img loading="eager" decoding="async" src="images/colour-caramel.jpg" alt="Honey caramel balayage — shoulder-length wavy hair with caramel ribbons"><span class="tag">Honey Ribbon</span><figcaption><b>Honey Ribbon</b><span>Balayage · sun-kissed</span></figcaption></figure>
+      <figure class="gal-card"><img loading="eager" decoding="async" src="images/colour-pastel.jpg" alt="Pastel rose and peach hair colour — long wavy pastel pink hair fading to peachy ends"><span class="tag">Pastel Rose</span><figcaption><b>Pastel Rose</b><span>Pastel · soft light</span></figcaption></figure>
+      <figure class="gal-card"><img loading="eager" decoding="async" src="images/hero.jpg" alt="The Hue and Hair salon floor — glowing colour tubes over styling chairs and the colour bar"><span class="tag">The Colour Bar</span><figcaption><b>The Colour Bar</b><span>Where it all happens</span></figcaption></figure>
+    </div>
+    <div class="gal-progress"><div class="bar"><i id="galBar"></i></div><p>Keep scrolling — <span id="galCount">01 / 05</span></p></div>
+  </div>
+</section>
+
+<!-- CELEBRATE : occasion card + colour-burst fireworks + booking -->
+<section id="celebrate" aria-labelledby="celTitle">
+  <div class="wrap">
+    <div class="cel-grid">
+      <div class="cel-media" data-reveal>
+        <img loading="eager" decoding="async" src="images/celebrate.jpg" alt="Bridal hair styling at Hue and Hair — an elegant updo being finished in warm salon light">
+        <canvas id="fw" aria-hidden="true"></canvas>
+        <button class="btn burst" type="button" id="burstBtn">✦ Burst of colour</button>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal><b>03</b> — Celebrate</p>
+        <h2 class="h2" id="celTitle" data-reveal>Big day?<br>Big colour.</h2>
+        <div class="cel-card" data-reveal>
+          <p class="eyebrow">This week's occasion card</p>
+          <h3>Bridal &amp; party colour</h3>
+          <p>For a wedding, a sangeet or a night out — we reserve the colour bar for you and your people.</p>
+          <ul class="cel-list">
+            <li>Bridal trials with a dedicated chair and mirror</li>
+            <li>Party colour for the whole group, one sitting</li>
+            <li>Aftercare kit so the shade survives the celebrations</li>
+          </ul>
+          <form class="book" id="bookForm" novalidate>
+            <div class="row">
+              <label>Your name<input type="text" name="name" placeholder="Your name" required autocomplete="name"></label>
+              <label>Occasion
+                <select name="service">
+                  <option>Bridal colour</option>
+                  <option>Party colour</option>
+                  <option>Balayage / melt</option>
+                  <option>Vivid / pastel</option>
+                  <option>Gloss &amp; care</option>
+                </select>
+              </label>
+            </div>
+            <div class="row">
+              <label>Preferred day
+                <select name="day">
+                  <option>Tuesday</option><option>Wednesday</option><option>Thursday</option>
+                  <option>Friday</option><option>Saturday</option><option>Sunday</option>
+                </select>
+              </label>
+              <label>Time
+                <select name="time">
+                  <option>10:00</option><option>12:00</option><option>15:00</option><option>17:00</option>
+                </select>
+              </label>
+            </div>
+            <button class="btn" type="submit">Request this slot →</button>
+            <p class="book-ok" id="bookOk" role="status">✓ Noted — we will hold your chair. Show this screen at the salon, or message us on Instagram to confirm.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT : neon routes, sticky 290svh map stage -->
+<section id="visit" aria-labelledby="visitTitle">
+  <div class="loc-track" id="locTrack">
+    <div class="loc-stage">
+      <canvas id="map" aria-hidden="true"></canvas>
+      <div class="loc-veil" aria-hidden="true"></div>
+      <div class="map-tag" id="tag0" style="--tc:#ff7a3d;left:62%;top:26%"><span class="dot"></span><b>Metro · Jubilee Hills</b><span>A short walk from the station</span></div>
+      <div class="map-tag" id="tag1" style="--tc:#ff1f6d;left:24%;top:58%"><span class="dot"></span><b>Road · from Banjara Hills</b><span>Straight down the main road</span></div>
+      <div class="map-tag" id="tag2" style="--tc:#6d2c8a;left:58%;top:72%"><span class="dot"></span><b>Landmark · near the park</b><span>Look for the colour bar glow</span></div>
+      <div class="loc-ui">
+        <div class="loc-copy" id="locCopy">
+          <p class="eyebrow"><b>04</b> — Visit</p>
+          <h2 class="h2" id="visitTitle">See you under<br>the lights.</h2>
+          <p class="addr">Jubilee Hills<span>Hyderabad, Telangana</span></p>
+          <p class="lede" style="margin-top:12px">No street-number maze — find the glow, walk in. The colour bar is visible from the road after sunset.</p>
+          <div class="loc-actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jubilee+Hills+Hyderabad" target="_blank" rel="noopener">Open in Google Maps →</a>
+            <a class="btn ghost" href="#book" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+        <div class="hours-board" id="hoursBoard" aria-label="Opening hours this week">
+          <h3>Hours this week</h3>
+          <dl id="hoursList">
+            <div data-day="1"><dt>Monday</dt><dd><span>Closed</span></dd></div>
+            <div data-day="2"><dt>Tuesday</dt><dd><b>10:00 – 20:00</b></dd></div>
+            <div data-day="3"><dt>Wednesday</dt><dd><b>10:00 – 20:00</b></dd></div>
+            <div data-day="4"><dt>Thursday</dt><dd><b>10:00 – 20:00</b></dd></div>
+            <div data-day="5"><dt>Friday</dt><dd><b>10:00 – 20:00</b></dd></div>
+            <div data-day="6"><dt>Saturday</dt><dd><b>10:00 – 20:00</b></dd></div>
+            <div data-day="0"><dt>Sunday</dt><dd><b>10:00 – 20:00</b></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER : mouse-reactive smoke -->
+<footer class="site">
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="wrap foot-in">
+    <p class="foot-word">Hue <span>&amp;</span> Hair</p>
+    <div class="foot-grid">
+      <div><h4>Navigate</h4><a href="#colour">Colour</a><a href="#gallery">Gallery</a><a href="#celebrate">Celebrate</a><a href="#visit">Visit</a></div>
+      <div><h4>Visit</h4><p>Jubilee Hills<br>Hyderabad, Telangana</p></div>
+      <div><h4>Hours</h4><p>Tuesday – Sunday<br>10:00 – 20:00<br>Monday closed</p></div>
+      <div><h4>Connect</h4><a href="#book" target="_blank" rel="noopener">Instagram</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Jubilee+Hills+Hyderabad" target="_blank" rel="noopener">Google Maps</a><a href="#celebrate">Book a visit</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Hue &amp; Hair Salon · An imaginary salon, built as a study</span>
+      <nav aria-label="Legal"><a href="#home">Back to top ↑</a><a href="#visit">Hours</a><a href="#celebrate">Book</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- COLOUR DOCK : "Pick Your Colour" — the 8 reference themes -->
+<div id="dock" role="group" aria-label="Pick your colour">
+  <span class="dock-label">Pick your colour<small id="themeName">Colors</small></span>
+  <div class="swatches" id="swatches"></div>
+</div>
+
+<!-- SIDE DOTS -->
+<nav id="dots" aria-label="Sections">
+  <a href="#home" data-sec="home" class="active" aria-label="Home"><span>Home</span></a>
+  <a href="#colour" data-sec="colour" aria-label="Colour"><span>Colour</span></a>
+  <a href="#gallery" data-sec="gallery" aria-label="Gallery"><span>Gallery</span></a>
+  <a href="#celebrate" data-sec="celebrate" aria-label="Celebrate"><span>Celebrate</span></a>
+  <a href="#visit" data-sec="visit" aria-label="Visit"><span>Visit</span></a>
+</nav>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+
+<script>
+/* Hue & Hair — own code. Reference behaviour studied, never copied. */
+(function(){
+'use strict';
+var root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var hasGsap=!!(window.gsap&&window.ScrollTrigger);
+if(!hasGsap||reduced) root.classList.add('no-motion');
+if(hasGsap) gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- INTRO failsafe: always exits, even if vendor scripts fail ---------- */
+var intro=document.getElementById('intro');
+function killIntro(){ if(intro){ intro.classList.add('done'); setTimeout(function(){ if(intro) intro.remove(); },800); } }
+if(intro) intro.addEventListener('animationend',function(){ if(intro) intro.remove(); });
+var seenIntro=false; try{ seenIntro=!!sessionStorage.getItem('hh-intro'); }catch(e){}
+if(reduced||seenIntro){ killIntro(); }
+else{
+  try{ sessionStorage.setItem('hh-intro','1'); }catch(e){}
+  setTimeout(killIntro, 1800);           /* hard failsafe */
+  var sk=document.getElementById('introSkip'); if(sk) sk.addEventListener('click',killIntro);
+}
+
+/* ---------- THEMES : the 8 reference palettes, exact stops ---------- */
+var THEMES={
+  colors:    {name:'Colors',         stops:['#ff7a3d','#ff1f6d','#6d2c8a']},
+  posta:     {name:'Sunset',         stops:['#ffd35c','#ff8a3d','#c2185b']},
+  ultraviolat:{name:'Ultraviolet',   stops:['#ff5ce1','#8b5bff','#2a1a6e']},
+  neo:       {name:'Neon',           stops:['#3dffb0','#18c8ff','#3a2bd9']},
+  foc:       {name:'Fire',           stops:['#ffe14d','#ff6a1f','#c8102e']},
+  gel:       {name:'Ice',            stops:['#e8fbff','#5ad1ff','#2f5bff']},
+  tropical:  {name:'Tropical',       stops:['#d7ff3d','#2dffa0','#00a3b4']},
+  arc:       {name:'Rainbow',        stops:['#ffc53a','#ff3ccf','#2de2ff']}
+};
+var cur={g1:'#ff7a3d',g2:'#ff1f6d',g3:'#6d2c8a'};
+function cssVar(n,v){ root.style.setProperty(n,v); }
+function paintTheme(){
+  cssVar('--g1',cur.g1); cssVar('--g2',cur.g2); cssVar('--g3',cur.g3); cssVar('--led',cur.g2);
+  var gr='linear-gradient(125deg,'+cur.g1+' 0%,'+cur.g2+' 52%,'+cur.g3+' 100%)';
+  root.style.setProperty('--grad',gr);
+}
+function applyTheme(key,animate){
+  var t=THEMES[key]; if(!t) return;
+  var done=function(){ try{localStorage.setItem('hh-theme',key);}catch(e){} var n=document.getElementById('themeName'); if(n) n.textContent=t.name;
+    document.querySelectorAll('.swatch').forEach(function(s){ s.classList.toggle('active',s.dataset.theme===key); }); };
+  if(animate&&hasGsap&&!reduced){
+    gsap.to(cur,{g1:t.stops[0],g2:t.stops[1],g3:t.stops[2],duration:.9,ease:'power2.inOut',onUpdate:paintTheme,onComplete:done});
+  }else{ cur={g1:t.stops[0],g2:t.stops[1],g3:t.stops[2]}; paintTheme(); done(); }
+}
+var swWrap=document.getElementById('swatches');
+Object.keys(THEMES).forEach(function(k){
+  var s=document.createElement('button'); s.type='button'; s.className='swatch'; s.dataset.theme=k;
+  s.title=THEMES[k].name; s.setAttribute('aria-label','Theme: '+THEMES[k].name);
+  s.style.background='linear-gradient(125deg,'+THEMES[k].stops.join(',')+')';
+  s.addEventListener('click',function(){ applyTheme(k,true); burst(0.6); });
+  swWrap.appendChild(s);
+});
+var saved=null; try{ saved=localStorage.getItem('hh-theme'); }catch(e){}
+applyTheme(THEMES[saved]?saved:'colors',false);
+
+/* ---------- NEON H1 : split letters, flicker in like the reference ---------- */
+var h1=document.querySelector('[data-neon]');
+if(h1){
+  var words=h1.textContent.trim().split(/\s+/);
+  h1.innerHTML=words.map(function(w){
+    var cls=(w.toLowerCase().indexOf('hue')===0||w.toLowerCase().indexOf('hair')===0)?'grad':'';
+    return '<span class="w">'+w.split('').map(function(ch){
+      return '<span class="ltr'+(cls?' '+cls:'')+'">'+ch+'</span>';
+    }).join('')+'</span>';
+  }).join(' ');
+  var ltrs=[].slice.call(h1.querySelectorAll('.ltr'));
+  function lightLetters(){
+    ltrs.forEach(function(el,i){
+      setTimeout(function(){
+        el.classList.add('lit');
+        if(Math.random()<.5){ el.classList.add('glow'); setTimeout(function(){el.classList.remove('glow');},420); }
+      }, 350+i*55+Math.random()*120);
+    });
+  }
+  if(reduced){ ltrs.forEach(function(el){el.classList.add('lit');}); }
+  else if(hasGsap){ ScrollTrigger.create({trigger:'#home',start:'top 80%',once:true,onEnter:lightLetters}); }
+  else lightLetters();
+}
+
+/* ---------- LED CEILING canvas : perspective colour bars, flicker, mouse ---------- */
+var led=document.getElementById('led'), lctx=led&&led.getContext('2d');
+var mouseX=.5, mouseY=.5, ledOn=true;
+if(led){
+  addEventListener('pointermove',function(e){ mouseX=e.clientX/innerWidth; mouseY=e.clientY/innerHeight; },{passive:true});
+  new IntersectionObserver(function(es){ ledOn=es[0].isIntersecting; }).observe(led);
+  function sizeLed(){ var r=led.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);
+    led.width=r.width*d; led.height=r.height*d; lctx.setTransform(d,0,0,d,0,0); }
+  sizeLed(); addEventListener('resize',sizeLed);
+  var bars=[]; for(var i=0;i<9;i++) bars.push({lit:1,target:1,next:0});
+  function hexLerp(a,b,t){
+    var pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);
+    var r=Math.round(((pa>>16)&255)+(((pb>>16)&255)-((pa>>16)&255))*t),
+        g=Math.round(((pa>>8)&255)+(((pb>>8)&255)-((pa>>8)&255))*t),
+        bl=Math.round((pa&255)+((pb&255)-(pa&255))*t);
+    return 'rgb('+r+','+g+','+bl+')';
+  }
+  function drawLed(now){
+    requestAnimationFrame(drawLed);
+    if(!ledOn) return;
+    var W=led.clientWidth,H=led.clientHeight; if(!W||!H) return;
+    lctx.clearRect(0,0,W,H);
+    var vx=W*(0.5+(mouseX-.5)*.12), vy=H*(0.16+(mouseY-.5)*.05);
+    var horizon=vy;
+    bars.forEach(function(b,i){
+      if(now>b.next){ b.target=Math.random()<.12?.25+Math.random()*.3:0.85+Math.random()*.15; b.next=now+120+Math.random()*700; }
+      b.lit+=(b.target-b.lit)*.12;
+      var t=i/(bars.length-1);
+      var col=hexLerp(hexLerp(cur.g1,cur.g2,t),cur.g3,Math.max(0,t-.5)*2*.55);
+      var x0=W*(0.06+t*0.88), spread=(x0-vx)*2.6;
+      var x1=vx+spread, y1=horizon;
+      var wTop=Math.max(3,W*.006), wBot=Math.max(7,W*.016);
+      lctx.save(); lctx.globalAlpha=.38+.62*b.lit;
+      lctx.strokeStyle=col; lctx.lineCap='round';
+      lctx.shadowColor=col; lctx.shadowBlur=26*b.lit;
+      lctx.lineWidth=wBot; lctx.beginPath(); lctx.moveTo(x0,H+10); lctx.lineTo(x1,y1); lctx.stroke();
+      lctx.lineWidth=wTop; lctx.globalAlpha=.5*b.lit+.2;
+      lctx.beginPath(); lctx.moveTo(x0,H+10); lctx.lineTo(x1,y1); lctx.stroke();
+      lctx.restore();
+    });
+    /* glow wash at the vanishing point */
+    var g=lctx.createRadialGradient(vx,vy,0,vx,vy,W*.45);
+    g.addColorStop(0,hexLerp(cur.g2,cur.g1,.5).replace('rgb','rgba').replace(')',',.20)'));
+    g.addColorStop(1,'rgba(0,0,0,0)');
+    lctx.fillStyle=g; lctx.fillRect(0,0,W,H);
+  }
+  requestAnimationFrame(drawLed);
+}
+
+/* ---------- SMOOTH SCROLL + SCROLLTRIGGER ---------- */
+var lenis=null;
+if(!reduced&&window.Lenis){
+  lenis=new Lenis({duration:1.15,smoothWheel:true});
+  window.__lenis=lenis;
+  if(hasGsap){ lenis.on('scroll',ScrollTrigger.update); gsap.ticker.add(function(t){ lenis.raf(t*1000); }); gsap.ticker.lagSmoothing(0); }
+  else { (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0); }
+}
+function scrollToEl(el){
+  if(lenis) lenis.scrollTo(el,{offset:-70});
+  else el.scrollIntoView({behavior:reduced?'auto':'smooth'});
+}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=a.getAttribute('href'); if(id.length<2) return;
+    var el=document.querySelector(id); if(!el) return;
+    e.preventDefault(); closeMenu(); scrollToEl(el);
+  });
+});
+
+/* ---------- HEADER + DOTS ---------- */
+var header=document.getElementById('siteHeader');
+addEventListener('scroll',function(){ header.classList.toggle('scrolled',scrollY>40); },{passive:true});
+var dots=[].slice.call(document.querySelectorAll('#dots a'));
+var secIds=['home','colour','gallery','celebrate','visit'];
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(en){
+    if(en.isIntersecting) dots.forEach(function(d){ d.classList.toggle('active',d.dataset.sec===en.target.id); });
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+secIds.forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el); });
+
+/* ---------- REVEALS (work with or without GSAP) ---------- */
+var rio=new IntersectionObserver(function(es){
+  es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); rio.unobserve(en.target); } });
+},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(el){ rio.observe(el); });
+
+/* ---------- MENU ---------- */
+var menu=document.getElementById('menu'), burger=document.getElementById('burger');
+function closeMenu(){ if(!menu) return; menu.classList.remove('open'); menu.setAttribute('aria-hidden','true'); if(burger) burger.setAttribute('aria-expanded','false'); if(lenis) lenis.start(); }
+if(burger) burger.addEventListener('click',function(){
+  var open=menu.classList.toggle('open');
+  menu.setAttribute('aria-hidden',String(!open)); burger.setAttribute('aria-expanded',String(open));
+  if(lenis){ open?lenis.stop():lenis.start(); }
+});
+var mc=document.getElementById('menuClose'); if(mc) mc.addEventListener('click',closeMenu);
+
+/* ---------- NEXT SLOT chip (Asia/Kolkata, Tue–Sun 10:00, Mon closed) ---------- */
+(function(){
+  var dayEl=document.getElementById('slotDay'), note=document.getElementById('slotNote');
+  if(!dayEl) return;
+  var now=new Date();
+  var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',weekday:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now);
+  var get=function(t){ var p=parts.find(function(x){return x.type===t;}); return p?p.value:''; };
+  var wd=get('weekday'), hh=+get('hour');
+  var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var idx=days.indexOf(wd);
+  var next=wd, when='Today · 10:00';
+  if(wd==='Monday'){ next='Tuesday'; when='Tomorrow · 10:00'; }
+  else if(hh>=20){ var n=(idx+1)%7; if(days[n]==='Monday') n=2; next=days[n]; when=(n===(idx+1)%7?'Tomorrow':'Next')+' · 10:00'; }
+  else if(hh>=10){ when='Today · walk-ins open'; }
+  dayEl.textContent=next; note.textContent=when;
+  var row=document.querySelector('#hoursList [data-day="'+idx+'"]');
+  if(row){ row.classList.add('today'); if(wd==='Monday') row.classList.add('closed'); }
+})();
+
+/* ---------- FIREWORKS / colour burst canvas ---------- */
+var fw=document.getElementById('fw'), fctx=fw&&fw.getContext('2d'), parts=[];
+function sizeFw(){ if(!fw) return; var r=fw.parentElement.getBoundingClientRect(); fw.width=r.width; fw.height=r.height; }
+if(fw){
+  sizeFw(); addEventListener('resize',sizeFw);
+  (function loop(){
+    requestAnimationFrame(loop);
+    if(!fctx) return;
+    fctx.clearRect(0,0,fw.width,fw.height);
+    parts=parts.filter(function(p){ return p.life>0; });
+    parts.forEach(function(p){
+      p.x+=p.vx; p.y+=p.vy; p.vy+=.12; p.vx*=.985; p.vy*=.985; p.life-=.016;
+      fctx.globalAlpha=Math.max(0,p.life);
+      fctx.fillStyle=p.col; fctx.beginPath(); fctx.arc(p.x,p.y,p.r,0,7); fctx.fill();
+    });
+    fctx.globalAlpha=1;
+  })();
+}
+function burst(power){
+  if(!fw) return;
+  var cx=fw.width*(.3+Math.random()*.4), cy=fw.height*(.3+Math.random()*.3);
+  var cols=[cur.g1,cur.g2,cur.g3,'#ffc53a','#2de2ff','#ffffff'];
+  var n=Math.round(90*(power||1));
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2, sp=1+Math.random()*5.5*(power||1);
+    parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.5,r:1.5+Math.random()*3,col:cols[i%cols.length],life:.7+Math.random()*.6});
+  }
+}
+var bb=document.getElementById('burstBtn'); if(bb) bb.addEventListener('click',function(){ burst(1); });
+
+/* ---------- BOOKING form (no backend — local success state) ---------- */
+var form=document.getElementById('bookForm');
+if(form) form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=form.querySelector('[name=name]');
+  if(!name.value.trim()){ name.focus(); name.style.borderColor='#ff1f6d'; return; }
+  document.getElementById('bookOk').classList.add('show');
+  burst(1.2);
+  form.querySelector('button[type=submit]').textContent='Slot requested ✓';
+});
+
+/* ---------- GSAP scroll scenes (only when GSAP + no reduced motion) ---------- */
+if(hasGsap&&!reduced){
+  /* doors: pinned, panels slide apart */
+  gsap.to('#doors .doors-panel.left',{xPercent:-101,ease:'none',
+    scrollTrigger:{trigger:'#doors',start:'top top',end:'+=90%',scrub:true,pin:true,anticipatePin:1}});
+  gsap.to('#doors .doors-panel.right',{xPercent:101,ease:'none',
+    scrollTrigger:{trigger:'#doors',start:'top top',end:'+=90%',scrub:true}});
+  gsap.fromTo('#doorsImg',{scale:1.18},{scale:1,ease:'none',
+    scrollTrigger:{trigger:'#doors',start:'top top',end:'+=90%',scrub:true}});
+  gsap.fromTo('.doors-caption',{opacity:0,y:40},{opacity:1,y:0,ease:'none',
+    scrollTrigger:{trigger:'#doors',start:'top 30%',end:'+=60%',scrub:true}});
+
+  /* numbers: lines drift horizontally in opposite directions */
+  document.querySelectorAll('[data-nline]').forEach(function(line,i){
+    gsap.fromTo(line,{x:(i%2?120:-120)},{x:(i%2?-120:120),ease:'none',
+      scrollTrigger:{trigger:line,start:'top bottom',end:'bottom top',scrub:1}});
+  });
+
+  /* gallery: pinned horizontal scroll */
+  var track=document.getElementById('galTrack'), pin=document.getElementById('galPin');
+  function galDist(){ return Math.max(0, track.scrollWidth - innerWidth + parseFloat(getComputedStyle(track).paddingLeft)*0); }
+  gsap.to(track,{x:function(){ return -galDist(); },ease:'none',
+    scrollTrigger:{trigger:'#gallery',start:'top top',end:function(){ return '+='+(galDist()+200); },scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+      onUpdate:function(self){
+        var b=document.getElementById('galBar'); if(b) b.style.width=(12+self.progress*88)+'%';
+        var c=document.getElementById('galCount'); if(c) c.textContent='0'+(Math.min(5,Math.floor(self.progress*5)+1))+' / 05';
+      }}});
+  gsap.utils.toArray('.gal-card').forEach(function(card,i){
+    gsap.fromTo(card,{rotation:i%2?2.5:-2.5},{rotation:0,ease:'none',
+      scrollTrigger:{trigger:'#gallery',start:'top top',end:'bottom top',scrub:1}});
+  });
+
+  /* celebrate: fireworks when the card enters */
+  ScrollTrigger.create({trigger:'#celebrate',start:'top 55%',once:true,onEnter:function(){ burst(1); }});
+
+  /* visit map: progress-driven route drawing + tags */
+  ScrollTrigger.create({trigger:'#locTrack',start:'top top',end:'bottom bottom',scrub:true,
+    onUpdate:function(self){
+      mapProgress=self.progress;
+      ['tag0','tag1','tag2'].forEach(function(id,i){
+        var t=document.getElementById(id); if(t) t.classList.toggle('on', self.progress > .22+i*.2);
+      });
+      var copy=document.getElementById('locCopy');
+      if(copy){ var o=self.progress<.12?0:1; copy.style.opacity=o; copy.style.transform='translateY('+((1-Math.min(1,self.progress*4))*24)+'px)'; }
+    }});
+}else{
+  /* no-GSAP fallback: doors open statically, gallery scrolls by hand */
+  var dl=document.querySelector('#doors .doors-panel.left'), dr=document.querySelector('#doors .doors-panel.right');
+  if(dl) dl.style.display='none'; if(dr) dr.style.display='none';
+  var dc=document.querySelector('.doors-caption'); if(dc){ dc.style.opacity=1; }
+  var gt=document.getElementById('galTrack');
+  if(gt){ gt.style.overflowX='auto'; gt.parentElement.style.overflowX='auto'; }
+  ['tag0','tag1','tag2'].forEach(function(id){ var t=document.getElementById(id); if(t) t.classList.add('on'); });
+}
+
+/* ---------- NEON MAP canvas : stylised routes, drawn by scroll progress ---------- */
+var mapProgress=0, mapOn=true;
+var map=document.getElementById('map'), mctx=map&&map.getContext('2d');
+if(map){
+  new IntersectionObserver(function(es){ mapOn=es[0].isIntersecting; }).observe(map);
+  function sizeMap(){ var r=map.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);
+    map.width=r.width*d; map.height=r.height*d; mctx.setTransform(d,0,0,d,0,0); }
+  sizeMap(); addEventListener('resize',sizeMap);
+  var routes=[
+    {pts:[[.08,.92],[.3,.78],[.52,.62],[.66,.4],[.62,.26]],col:0},
+    {pts:[[.95,.85],[.72,.7],[.5,.6],[.3,.55],[.24,.58]],col:1},
+    {pts:[[.15,.12],[.35,.3],[.5,.5],[.58,.72]],col:2}
+  ];
+  function drawMap(){
+    requestAnimationFrame(drawMap);
+    if(!mctx||!mapOn) return;
+    var W=map.clientWidth,H=map.clientHeight; if(!W||!H) return;
+    mctx.clearRect(0,0,W,H);
+    /* faint street grid */
+    mctx.strokeStyle='rgba(255,255,255,.05)'; mctx.lineWidth=1;
+    for(var x=0;x<W;x+=W/9){ mctx.beginPath(); mctx.moveTo(x,0); mctx.lineTo(x,H); mctx.stroke(); }
+    for(var y=0;y<H;y+=H/7){ mctx.beginPath(); mctx.moveTo(0,y); mctx.lineTo(W,y); mctx.stroke(); }
+    /* salon heart */
+    var hx=W*.62, hy=H*.26;
+    mctx.save(); mctx.shadowColor=cur.g2; mctx.shadowBlur=30;
+    mctx.fillStyle='#fff'; mctx.beginPath(); mctx.arc(hx,hy,6,0,7); mctx.fill(); mctx.restore();
+    mctx.strokeStyle=cur.g2; mctx.lineWidth=1.5;
+    mctx.beginPath(); mctx.arc(hx,hy,14+Math.sin(Date.now()/500)*3,0,7); mctx.stroke();
+    /* routes, drawn up to scroll progress */
+    routes.forEach(function(r){
+      var cols=[cur.g1,cur.g2,cur.g3], col=cols[r.col];
+      var total=r.pts.length-1, upto=mapProgress*1.4;
+      mctx.save(); mctx.strokeStyle=col; mctx.lineWidth=3; mctx.lineCap='round';
+      mctx.shadowColor=col; mctx.shadowBlur=16;
+      for(var i=0;i<total;i++){
+        var seg=upto-i; if(seg<=0) break;
+        var p0=r.pts[i], p1=r.pts[i+1];
+        var ex=p0[0]+(p1[0]-p0[0])*Math.min(1,seg), ey=p0[1]+(p1[1]-p0[1])*Math.min(1,seg);
+        mctx.beginPath(); mctx.moveTo(p0[0]*W,p0[1]*H); mctx.lineTo(ex*W,ey*H); mctx.stroke();
+        if(seg>=1){ mctx.fillStyle='#fff'; mctx.beginPath(); mctx.arc(p1[0]*W,p1[1]*H,3.5,0,7); mctx.fill(); }
+      }
+      mctx.restore();
+    });
+  }
+  requestAnimationFrame(drawMap);
+}
+
+/* ---------- FOOTER SMOKE : mouse-reactive colour haze ---------- */
+var smoke=document.getElementById('smoke'), sctx=smoke&&smoke.getContext('2d');
+if(smoke){
+  var smokeOn=false;
+  new IntersectionObserver(function(es){ smokeOn=es[0].isIntersecting; }).observe(smoke);
+  var sx=.5, sy=.5, tx=.5, ty=.5;
+  function sizeSmoke(){ var r=smoke.parentElement.getBoundingClientRect(); smoke.width=r.width; smoke.height=r.height; }
+  sizeSmoke(); addEventListener('resize',sizeSmoke);
+  var foot=smoke.parentElement;
+  foot.addEventListener('pointermove',function(e){ var r=foot.getBoundingClientRect(); tx=(e.clientX-r.left)/r.width; ty=(e.clientY-r.top)/r.height; },{passive:true});
+  (function loop(){
+    requestAnimationFrame(loop);
+    if(!sctx||!smokeOn) return;
+    sx+=(tx-sx)*.06; sy+=(ty-sy)*.06;
+    var W=smoke.width,H=smoke.height; if(!W) return;
+    sctx.clearRect(0,0,W,H);
+    [[cur.g2,.20,340],[cur.g1,.14,280],[cur.g3,.16,300]].forEach(function(cfg,i){
+      var ox=(i-1)*130, oy=(i%2?60:-40);
+      var g=sctx.createRadialGradient(sx*W+ox,sy*H+oy,0,sx*W+ox,sy*H+oy,cfg[2]);
+      g.addColorStop(0,cfg[0].replace('#','').length?hexA(cfg[0],cfg[1]):'rgba(255,31,109,'+cfg[1]+')');
+      g.addColorStop(1,'rgba(0,0,0,0)');
+      sctx.fillStyle=g; sctx.fillRect(0,0,W,H);
+    });
+  })();
+  function hexA(hex,a){ var n=parseInt(hex.slice(1),16); return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'; }
+}
+})();
+</script>
+</body>
+</html>
