@@ -49,7 +49,7 @@ section{position:relative;padding-block:var(--section-y)}
 [data-reveal].in{opacity:1;transform:none;filter:none}
 html.no-motion [data-reveal]{opacity:1;transform:none;filter:none}
 /* ============ INTRO — "The Lights Switch On" ============ */
-#intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .7s ease,visibility .7s;animation:introKill .8s ease 2.6s forwards}
+#intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .7s ease,visibility .7s;animation:introKill .8s ease 1.2s forwards}
 #intro.done{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes introKill{to{opacity:0;visibility:hidden}}
 #intro .intro-bars{display:flex;gap:8px;height:64px;align-items:flex-end}
@@ -107,7 +107,8 @@ h1.hero-title .w{display:block;overflow:hidden}
 h1.hero-title .ltr{display:inline-block;opacity:0;transform:translateY(110%) rotate(4deg)}
 h1.hero-title .ltr.lit{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .5s}
 h1.hero-title .ltr.glow{text-shadow:0 0 34px var(--g2),0 0 90px var(--g1)}
-.hero-title .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-title .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .hero-lede{margin-top:20px;font-size:clamp(18px,1.6vw,22px);font-weight:500;max-width:22em}
 .hero-lede em{font-style:normal;color:var(--g2)}
 .hero-trio{margin-top:clamp(28px,4vh,48px);display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -408,7 +409,7 @@ footer.site{position:relative;overflow:hidden;padding:clamp(70px,9vw,130px) 0 15
 <!-- FILM : the colour bar, in motion — real looping video -->
 <section id="film" aria-label="The colour bar, in motion">
   <div class="film-wrap">
-    <video id="filmVideo" autoplay muted loop playsinline preload="metadata" poster="images/film-poster.jpg" aria-label="A stylist applying hair colour in a salon">
+    <video id="filmVideo" autoplay muted loop playsinline preload="auto" poster="images/film-poster.jpg" aria-label="A stylist applying hair colour in a salon">
       <source src="video/colour-bar.webm" type="video/webm">
       <source src="video/colour-bar.mp4" type="video/mp4">
     </video>
@@ -564,7 +565,7 @@ if(hasGsap) gsap.registerPlugin(ScrollTrigger);
 /* ---------- INTRO failsafe: always exits, even if vendor scripts fail ---------- */
 var intro=document.getElementById('intro');
 function killIntro(){ if(intro){ intro.classList.add('done'); setTimeout(function(){ if(intro) intro.remove(); },800); } }
-if(intro) intro.addEventListener('animationend',function(){ if(intro) intro.remove(); });
+if(intro) intro.addEventListener('animationend',function(e){ if(e.target===intro&&intro) intro.remove(); });
 var seenIntro=false; try{ seenIntro=!!sessionStorage.getItem('hh-intro'); }catch(e){}
 if(reduced||seenIntro){ killIntro(); }
 else{
@@ -640,7 +641,7 @@ var mouseX=.5, mouseY=.5, ledOn=true;
 if(led){
   addEventListener('pointermove',function(e){ mouseX=e.clientX/innerWidth; mouseY=e.clientY/innerHeight; },{passive:true});
   new IntersectionObserver(function(es){ ledOn=es[0].isIntersecting; }).observe(led);
-  function sizeLed(){ var r=led.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);
+  function sizeLed(){ var r=led.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.25);
     led.width=r.width*d; led.height=r.height*d; lctx.setTransform(d,0,0,d,0,0); }
   sizeLed(); addEventListener('resize',sizeLed);
   var bars=[]; for(var i=0;i<9;i++) bars.push({lit:1,target:1,next:0});
@@ -651,31 +652,40 @@ if(led){
         bl=Math.round((pa&255)+((pb&255)-(pa&255))*t);
     return 'rgb('+r+','+g+','+bl+')';
   }
+  var ledLast=0;
   function drawLed(now){
     requestAnimationFrame(drawLed);
     if(!ledOn) return;
+    if(now-ledLast<33) return; /* ~30fps cap: full-rate shadowBlurred canvas starved the main thread */
+    ledLast=now;
     var W=led.clientWidth,H=led.clientHeight; if(!W||!H) return;
     lctx.clearRect(0,0,W,H);
-    var vx=W*(0.5+(mouseX-.5)*.12), vy=H*(0.16+(mouseY-.5)*.05);
+    /* slow camera sway + travelling bright sweep: the ceiling MOVES, not just flickers */
+    var sway=Math.sin(now/9000)*.04;
+    var vx=W*(0.5+(mouseX-.5)*.12+sway), vy=H*(0.16+(mouseY-.5)*.05);
     var horizon=vy;
+    var sweep=(now/6000)%1; /* bright highlight travels across the bars every 6s */
     bars.forEach(function(b,i){
-      if(now>b.next){ b.target=Math.random()<.12?.25+Math.random()*.3:0.85+Math.random()*.15; b.next=now+120+Math.random()*700; }
+      if(now>b.next){ b.target=Math.random()<.15?.15+Math.random()*.3:0.85+Math.random()*.15; b.next=now+120+Math.random()*700; }
       b.lit+=(b.target-b.lit)*.12;
+      var dSweep=Math.abs(i/(bars.length-1)-sweep); if(dSweep>.5) dSweep=1-dSweep;
+      var flare=Math.max(0,1-dSweep*4.5);
+      var lit=Math.min(1,b.lit+flare*.9);
       var t=i/(bars.length-1);
       var col=hexLerp(hexLerp(cur.g1,cur.g2,t),cur.g3,Math.max(0,t-.5)*2*.55);
       var x0=W*(0.06+t*0.88), spread=(x0-vx)*2.6;
       var x1=vx+spread, y1=horizon;
       var wTop=Math.max(4,W*.008), wBot=Math.max(9,W*.02);
-      lctx.save(); lctx.globalAlpha=.5+.5*b.lit;
+      lctx.save(); lctx.globalAlpha=.5+.5*lit;
       lctx.strokeStyle=col; lctx.lineCap='round';
-      lctx.shadowColor=col; lctx.shadowBlur=34*b.lit;
+      lctx.shadowColor=col; lctx.shadowBlur=20*lit;
       lctx.lineWidth=wBot; lctx.beginPath(); lctx.moveTo(x0,H+10); lctx.lineTo(x1,y1); lctx.stroke();
-      lctx.lineWidth=wTop; lctx.globalAlpha=.5*b.lit+.2;
+      lctx.lineWidth=wTop; lctx.globalAlpha=.5*lit+.2;
       lctx.beginPath(); lctx.moveTo(x0,H+10); lctx.lineTo(x1,y1); lctx.stroke();
       lctx.restore();
     });
     /* glow wash at the vanishing point */
-    var g=lctx.createRadialGradient(vx,vy,0,vx,vy,W*.45);
+    var g=lctx.createRadialGradient(vx,vy,0,vx,vy,W*.34);
     g.addColorStop(0,hexLerp(cur.g2,cur.g1,.5).replace('rgb','rgba').replace(')',',.20)'));
     g.addColorStop(1,'rgba(0,0,0,0)');
     lctx.fillStyle=g; lctx.fillRect(0,0,W,H);
@@ -813,7 +823,7 @@ if(hasGsap&&!reduced){
     scrollTrigger:{trigger:'#doors',start:'top top',end:'+=90%',scrub:true}});
   gsap.fromTo('#doorsImg',{scale:1.18},{scale:1,ease:'none',
     scrollTrigger:{trigger:'#doors',start:'top top',end:'+=90%',scrub:true}});
-  gsap.fromTo('.doors-caption',{opacity:0,y:40},{opacity:1,y:0,ease:'none',
+  gsap.fromTo('.doors-caption',{opacity:.3,y:40},{opacity:1,y:0,ease:'none',
     scrollTrigger:{trigger:'#doors',start:'top 60%',end:'+=60%',scrub:true}});
 
   /* numbers: lines drift horizontally in opposite directions */
@@ -877,9 +887,12 @@ if(map){
     {pts:[[.95,.85],[.72,.7],[.5,.6],[.3,.55],[.24,.58]],col:1},
     {pts:[[.15,.12],[.35,.3],[.5,.5],[.58,.72]],col:2}
   ];
-  function drawMap(){
+  var mapLast=0;
+  function drawMap(now){
     requestAnimationFrame(drawMap);
     if(!mctx||!mapOn) return;
+    if(now-mapLast<33) return; /* ~30fps cap */
+    mapLast=now;
     var W=map.clientWidth,H=map.clientHeight; if(!W||!H) return;
     mctx.clearRect(0,0,W,H);
     /* faint street grid */
@@ -921,9 +934,12 @@ if(smoke){
   sizeSmoke(); addEventListener('resize',sizeSmoke);
   var foot=smoke.parentElement;
   foot.addEventListener('pointermove',function(e){ var r=foot.getBoundingClientRect(); tx=(e.clientX-r.left)/r.width; ty=(e.clientY-r.top)/r.height; },{passive:true});
-  (function loop(){
+  var smokeLast=0;
+  (function loop(now){
     requestAnimationFrame(loop);
     if(!sctx||!smokeOn) return;
+    if(now-smokeLast<33) return; /* ~30fps cap */
+    smokeLast=now;
     sx+=(tx-sx)*.06; sy+=(ty-sy)*.06;
     var W=smoke.width,H=smoke.height; if(!W) return;
     sctx.clearRect(0,0,W,H);
