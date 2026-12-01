@@ -96,7 +96,7 @@ header .btn{padding:11px 20px;font-size:13px}
 #menu .menu-close{position:absolute;top:18px;right:var(--gutter);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--text);z-index:2}
 /* ============ HERO ============ */
 #home{min-height:100svh;padding:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.hero-photo{position:absolute;inset:0;background:url(images/hero.jpg) center 38%/cover no-repeat;opacity:.34}
+.hero-photo{position:absolute;inset:0;background:url(images/hero.jpg) center 38%/cover no-repeat;opacity:.42}
 #led{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,16,.55) 0%,rgba(10,7,16,0) 26%,rgba(10,7,16,0) 55%,var(--bg) 100%),radial-gradient(90% 60% at 50% 108%,rgba(10,7,16,.9),transparent 70%);pointer-events:none}
 .hero-in{position:relative;z-index:2;width:100%;max-width:var(--max);margin-inline:auto;padding:clamp(120px,16vh,170px) var(--gutter) clamp(40px,6vh,72px)}
@@ -161,6 +161,23 @@ h1.hero-title .ltr.glow{text-shadow:0 0 34px var(--g2),0 0 90px var(--g1)}
 .gal-progress .bar{height:2px;background:var(--line);border-radius:99px;overflow:hidden}
 .gal-progress .bar i{display:block;height:100%;width:12%;background:var(--grad)}
 .gal-progress p{margin-top:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+/* ============ SHADE STRIP (colour section) ============ */
+.shade-strip{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px)}
+.shade-strip figure{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.shade-strip img{width:100%;height:clamp(220px,30vh,320px);object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.shade-strip figure:hover img{transform:scale(1.05)}
+.shade-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 16px 14px;background:linear-gradient(0deg,rgba(10,7,16,.92),transparent);font-size:13px;color:var(--muted)}
+.shade-strip figcaption b{display:block;font-family:var(--font-display);text-transform:uppercase;font-size:16px;color:var(--text);letter-spacing:.02em}
+/* ============ FILM — the colour bar, in motion ============ */
+#film{padding:0;overflow:hidden;background:#000}
+.film-wrap{position:relative;height:100svh;min-height:560px;overflow:hidden}
+#filmVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-veil{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 22%,transparent 55%,var(--bg) 100%),linear-gradient(90deg,rgba(10,7,16,.72) 0%,transparent 55%);pointer-events:none}
+.film-cap{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:var(--max);margin-inline:auto;padding:0 var(--gutter) clamp(48px,9vh,96px)}
+.film-cap .h2{font-size:clamp(38px,6vw,88px);text-shadow:0 4px 60px rgba(0,0,0,.8)}
+.film-cap p{margin-top:12px;color:var(--text);font-weight:600;max-width:30em;text-shadow:0 2px 24px rgba(0,0,0,.8)}
+.film-live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(10,7,16,.55);border:1px solid var(--line);backdrop-filter:blur(6px);border-radius:99px;padding:8px 14px;margin-bottom:18px}
+.film-live i{width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 12px #ff3b30;animation:pulse 1.4s infinite}
 /* ============ CELEBRATE ============ */
 #celebrate .cel-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .cel-media{position:relative;border-radius:var(--radius);overflow:hidden}
@@ -255,6 +272,9 @@ footer.site{position:relative;overflow:hidden;padding:clamp(70px,9vw,130px) 0 15
   .swatch{width:26px;height:26px}
   .gal-card{width:min(78vw,340px)}
   .gal-card img{height:min(52vh,420px)}
+  .shade-strip{grid-template-columns:1fr}
+  .shade-strip img{height:220px}
+  .film-wrap{min-height:480px}
   footer.site{padding-bottom:170px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -353,6 +373,11 @@ footer.site{position:relative;overflow:hidden;padding:clamp(70px,9vw,130px) 0 15
       <article data-reveal><i>03</i><h3>Vivid &amp; pastel</h3><p>Violet dusk, rose haze, tropical teal. Bold colour, kept healthy with bond care.</p></article>
       <article data-reveal><i>04</i><h3>Gloss &amp; care</h3><p>Shine, tone and repair. The quiet ritual that keeps bold colour looking new.</p></article>
     </div>
+    <div class="shade-strip">
+      <figure data-reveal><img loading="lazy" decoding="async" src="images/shade-salon.jpg" alt="Three styling chairs in front of a long mirror in a bright hair salon"><figcaption><b>The chairs</b>Every chair faces the colour bar</figcaption></figure>
+      <figure data-reveal><img loading="lazy" decoding="async" src="images/shade-portrait.jpg" alt="Portrait of a woman with big curly hair against a pink background"><figcaption><b>Curls &amp; texture</b>Colour that respects the curl</figcaption></figure>
+      <figure data-reveal><img loading="lazy" decoding="async" src="images/shade-gloss.jpg" alt="A stylist blow-drying a client's hair in a salon"><figcaption><b>Cut &amp; finish</b>Shine, sealed in at the end</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -372,8 +397,27 @@ footer.site{position:relative;overflow:hidden;padding:clamp(70px,9vw,130px) 0 15
       <figure class="gal-card"><img loading="eager" decoding="async" src="images/colour-caramel.jpg" alt="Honey caramel balayage — shoulder-length wavy hair with caramel ribbons"><span class="tag">Honey Ribbon</span><figcaption><b>Honey Ribbon</b><span>Balayage · sun-kissed</span></figcaption></figure>
       <figure class="gal-card"><img loading="eager" decoding="async" src="images/colour-pastel.jpg" alt="Pastel rose and peach hair colour — long wavy pastel pink hair fading to peachy ends"><span class="tag">Pastel Rose</span><figcaption><b>Pastel Rose</b><span>Pastel · soft light</span></figcaption></figure>
       <figure class="gal-card"><img loading="eager" decoding="async" src="images/hero.jpg" alt="The Hue and Hair salon floor — glowing colour tubes over styling chairs and the colour bar"><span class="tag">The Colour Bar</span><figcaption><b>The Colour Bar</b><span>Where it all happens</span></figcaption></figure>
+      <figure class="gal-card"><img loading="lazy" decoding="async" src="images/colour-wash.jpg" alt="The salon floor — styling chairs and mirrors along a bright window wall"><span class="tag">The Floor</span><figcaption><b>The Floor</b><span>Chairs, mirrors, daylight</span></figcaption></figure>
+      <figure class="gal-card"><img loading="lazy" decoding="async" src="images/colour-styling.jpg" alt="A stylist blow-drying a client's short hair in the salon"><span class="tag">Blow-dry</span><figcaption><b>Blow-dry &amp; Finish</b><span>Styling · the final pass</span></figcaption></figure>
+      <figure class="gal-card"><img loading="lazy" decoding="async" src="images/shade-alt.jpg" alt="A client laughing while her hair is washed at the salon basin"><span class="tag">Wash Ritual</span><figcaption><b>Wash Ritual</b><span>Care · where colour begins</span></figcaption></figure>
     </div>
-    <div class="gal-progress"><div class="bar"><i id="galBar"></i></div><p>Keep scrolling — <span id="galCount">01 / 05</span></p></div>
+    <div class="gal-progress"><div class="bar"><i id="galBar"></i></div><p>Keep scrolling — <span id="galCount">01 / 08</span></p></div>
+  </div>
+</section>
+
+<!-- FILM : the colour bar, in motion — real looping video -->
+<section id="film" aria-label="The colour bar, in motion">
+  <div class="film-wrap">
+    <video id="filmVideo" autoplay muted loop playsinline preload="metadata" poster="images/film-poster.jpg" aria-label="A stylist applying hair colour in a salon">
+      <source src="video/colour-bar.webm" type="video/webm">
+      <source src="video/colour-bar.mp4" type="video/mp4">
+    </video>
+    <div class="film-veil" aria-hidden="true"></div>
+    <div class="film-cap">
+      <span class="film-live" data-reveal><i></i>Live from the bar</span>
+      <h2 class="h2" data-reveal>Colour, in motion.</h2>
+      <p data-reveal>This is what the bar looks like on a working day — colour mixed, brushed on, and watched as it turns.</p>
+    </div>
   </div>
 </section>
 
@@ -621,10 +665,10 @@ if(led){
       var col=hexLerp(hexLerp(cur.g1,cur.g2,t),cur.g3,Math.max(0,t-.5)*2*.55);
       var x0=W*(0.06+t*0.88), spread=(x0-vx)*2.6;
       var x1=vx+spread, y1=horizon;
-      var wTop=Math.max(3,W*.006), wBot=Math.max(7,W*.016);
-      lctx.save(); lctx.globalAlpha=.38+.62*b.lit;
+      var wTop=Math.max(4,W*.008), wBot=Math.max(9,W*.02);
+      lctx.save(); lctx.globalAlpha=.5+.5*b.lit;
       lctx.strokeStyle=col; lctx.lineCap='round';
-      lctx.shadowColor=col; lctx.shadowBlur=26*b.lit;
+      lctx.shadowColor=col; lctx.shadowBlur=34*b.lit;
       lctx.lineWidth=wBot; lctx.beginPath(); lctx.moveTo(x0,H+10); lctx.lineTo(x1,y1); lctx.stroke();
       lctx.lineWidth=wTop; lctx.globalAlpha=.5*b.lit+.2;
       lctx.beginPath(); lctx.moveTo(x0,H+10); lctx.lineTo(x1,y1); lctx.stroke();
@@ -642,7 +686,10 @@ if(led){
 /* ---------- SMOOTH SCROLL + SCROLLTRIGGER ---------- */
 var lenis=null;
 if(!reduced&&window.Lenis){
-  lenis=new Lenis({duration:1.15,smoothWheel:true});
+  /* Vendored Lenis is 1.1.18: it has NO smoothTouch option (grep: 0 hits).
+     Touch smoothing here is syncTouch + syncTouchLerp — that is the real
+     switch. smoothTouch was dead config; removed. */
+  lenis=new Lenis({duration:1.15,smoothWheel:true,syncTouch:true,syncTouchLerp:.08,touchMultiplier:1.6});
   window.__lenis=lenis;
   if(hasGsap){ lenis.on('scroll',ScrollTrigger.update); gsap.ticker.add(function(t){ lenis.raf(t*1000); }); gsap.ticker.lagSmoothing(0); }
   else { (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0); }
@@ -747,17 +794,27 @@ if(form) form.addEventListener('submit',function(e){
   form.querySelector('button[type=submit]').textContent='Slot requested ✓';
 });
 
+/* ---------- FILM video : play only while on screen (saves battery) ---------- */
+var filmVideo=document.getElementById('filmVideo');
+if(filmVideo){
+  new IntersectionObserver(function(es){
+    if(es[0].isIntersecting){ var pr=filmVideo.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+    else filmVideo.pause();
+  },{threshold:.2}).observe(filmVideo);
+}
+
 /* ---------- GSAP scroll scenes (only when GSAP + no reduced motion) ---------- */
 if(hasGsap&&!reduced){
-  /* doors: pinned, panels slide apart */
-  gsap.to('#doors .doors-panel.left',{xPercent:-101,ease:'none',
+  /* doors: pinned, panels start a sliver open (the room is visible at once),
+     then slide apart as you scroll */
+  gsap.fromTo('#doors .doors-panel.left',{xPercent:-6},{xPercent:-101,ease:'none',
     scrollTrigger:{trigger:'#doors',start:'top top',end:'+=90%',scrub:true,pin:true,anticipatePin:1}});
-  gsap.to('#doors .doors-panel.right',{xPercent:101,ease:'none',
+  gsap.fromTo('#doors .doors-panel.right',{xPercent:6},{xPercent:101,ease:'none',
     scrollTrigger:{trigger:'#doors',start:'top top',end:'+=90%',scrub:true}});
   gsap.fromTo('#doorsImg',{scale:1.18},{scale:1,ease:'none',
     scrollTrigger:{trigger:'#doors',start:'top top',end:'+=90%',scrub:true}});
   gsap.fromTo('.doors-caption',{opacity:0,y:40},{opacity:1,y:0,ease:'none',
-    scrollTrigger:{trigger:'#doors',start:'top 30%',end:'+=60%',scrub:true}});
+    scrollTrigger:{trigger:'#doors',start:'top 60%',end:'+=60%',scrub:true}});
 
   /* numbers: lines drift horizontally in opposite directions */
   document.querySelectorAll('[data-nline]').forEach(function(line,i){
@@ -767,12 +824,13 @@ if(hasGsap&&!reduced){
 
   /* gallery: pinned horizontal scroll */
   var track=document.getElementById('galTrack'), pin=document.getElementById('galPin');
+  var galTotal=track.children.length;
   function galDist(){ return Math.max(0, track.scrollWidth - innerWidth + parseFloat(getComputedStyle(track).paddingLeft)*0); }
   gsap.to(track,{x:function(){ return -galDist(); },ease:'none',
     scrollTrigger:{trigger:'#gallery',start:'top top',end:function(){ return '+='+(galDist()+200); },scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true,
       onUpdate:function(self){
         var b=document.getElementById('galBar'); if(b) b.style.width=(12+self.progress*88)+'%';
-        var c=document.getElementById('galCount'); if(c) c.textContent='0'+(Math.min(5,Math.floor(self.progress*5)+1))+' / 05';
+        var c=document.getElementById('galCount'); if(c) c.textContent='0'+(Math.min(galTotal,Math.floor(self.progress*galTotal)+1))+' / 0'+galTotal;
       }}});
   gsap.utils.toArray('.gal-card').forEach(function(card,i){
     gsap.fromTo(card,{rotation:i%2?2.5:-2.5},{rotation:0,ease:'none',
@@ -781,6 +839,10 @@ if(hasGsap&&!reduced){
 
   /* celebrate: fireworks when the card enters */
   ScrollTrigger.create({trigger:'#celebrate',start:'top 55%',once:true,onEnter:function(){ burst(1); }});
+
+  /* film: caption drifts up as the video scrolls past */
+  gsap.fromTo('.film-cap',{y:60,opacity:.35},{y:-40,opacity:1,ease:'none',
+    scrollTrigger:{trigger:'#film',start:'top bottom',end:'bottom top',scrub:1}});
 
   /* visit map: progress-driven route drawing + tags */
   ScrollTrigger.create({trigger:'#locTrack',start:'top top',end:'bottom bottom',scrub:true,
